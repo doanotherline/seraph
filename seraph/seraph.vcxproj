@@ -45,9 +45,6 @@
     <Link>
       <SubSystem>Windows</SubSystem>
     </Link>
-    <PostBuildEvent>
-      <Command>powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-ChildItem -LiteralPath '$(TargetDir)' -Filter 'mod-*.dll' | Remove-Item -Force -ErrorAction SilentlyContinue; $r = -join ((48..57 + 97..122) | Get-Random -Count 12 | ForEach-Object { [char]$_ }); $out = Join-Path '$(TargetDir)' ('mod-' + $r + '.dll'); Copy-Item -LiteralPath '$(TargetPath)' -Destination $out; Write-Host ('randomized: ' + $out)"</Command>
-    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="code\main.cc" />
