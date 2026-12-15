@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="code">
+      <UniqueIdentifier>{2b643868-9626-4ebc-8e6d-1d7bb01a6497}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="code\arsenal">
+      <UniqueIdentifier>{8c931f9e-527f-41dc-a4b7-97892d0390cd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="code\client">
+      <UniqueIdentifier>{74ecbc27-e87b-40f9-b2a0-557198f94eba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="code\il2cpp">
+      <UniqueIdentifier>{77e3526f-6f84-4722-aabd-05cf81a232f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="code\pantry">
+      <UniqueIdentifier>{8d02e3c8-39a7-4041-8985-41ceeb963f5a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="code\sdk">
+      <UniqueIdentifier>{dcfae54d-1934-4862-99a6-264ee2a3516d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="code\wardrobe">
+      <UniqueIdentifier>{6695bf4e-dc76-4f27-b22f-5d559502d1c1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="code\main.cc">
+      <Filter>code</Filter>
+    </ClCompile>
+    <ClCompile Include="code\arsenal\arsenal.cc">
+      <Filter>code\arsenal</Filter>
+    </ClCompile>
+    <ClCompile Include="code\client\client.cc">
+      <Filter>code\client</Filter>
+    </ClCompile>
+    <ClCompile Include="code\pantry\pantry.cc">
+      <Filter>code\pantry</Filter>
+    </ClCompile>
+    <ClCompile Include="code\wardrobe\wardrobe.cc">
+      <Filter>code\wardrobe</Filter>
+    </ClCompile>
+    <ClInclude Include="code\arsenal\arsenal.hh">
+      <Filter>code\arsenal</Filter>
+    </ClInclude>
+    <ClInclude Include="code\arsenal\rack.hh">
+      <Filter>code\arsenal</Filter>
+    </ClInclude>
+    <ClInclude Include="code\client\client.hh">
+      <Filter>code\client</Filter>
+    </ClInclude>
+    <ClInclude Include="code\il2cpp\il2cpp.hh">
+      <Filter>code\il2cpp</Filter>
+    </ClInclude>
+    <ClInclude Include="code\il2cpp\shape.hh">
+      <Filter>code\il2cpp</Filter>
+    </ClInclude>
+    <ClInclude Include="code\pantry\pantry.hh">
+      <Filter>code\pantry</Filter>
+    </ClInclude>
+    <ClInclude Include="code\pantry\shelf.hh">
+      <Filter>code\pantry</Filter>
+    </ClInclude>
+    <ClInclude Include="code\sdk\sdk.h">
+      <Filter>code\sdk</Filter>
+    </ClInclude>
+    <ClInclude Include="code\wardrobe\stock.hh">
+      <Filter>code\wardrobe</Filter>
+    </ClInclude>
+    <ClInclude Include="code\wardrobe\wardrobe.hh">
+      <Filter>code\wardrobe</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{25ff067c-2d9a-4b4a-9480-2afe8c8717f1}</ProjectGuid>
+    <RootNamespace>seraph</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <WholeProgramOptimization Condition="'$(Configuration)'=='Release'">true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)bin\obj\$(Configuration)\</IntDir>
+    <TargetName>seraph</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)code</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>NOMINMAX;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebug</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <PostBuildEvent>
+      <Command>powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-ChildItem -LiteralPath '$(TargetDir)' -Filter 'mod-*.dll' | Remove-Item -Force -ErrorAction SilentlyContinue; $r = -join ((48..57 + 97..122) | Get-Random -Count 12 | ForEach-Object { [char]$_ }); $out = Join-Path '$(TargetDir)' ('mod-' + $r + '.dll'); Copy-Item -LiteralPath '$(TargetPath)' -Destination $out; Write-Host ('randomized: ' + $out)"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="code\main.cc" />
+    <ClCompile Include="code\arsenal\arsenal.cc" />
+    <ClCompile Include="code\client\client.cc" />
+    <ClCompile Include="code\pantry\pantry.cc" />
+    <ClCompile Include="code\wardrobe\wardrobe.cc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="code\arsenal\arsenal.hh" />
+    <ClInclude Include="code\arsenal\rack.hh" />
+    <ClInclude Include="code\client\client.hh" />
+    <ClInclude Include="code\il2cpp\il2cpp.hh" />
+    <ClInclude Include="code\il2cpp\shape.hh" />
+    <ClInclude Include="code\pantry\pantry.hh" />
+    <ClInclude Include="code\pantry\shelf.hh" />
+    <ClInclude Include="code\sdk\sdk.h" />
+    <ClInclude Include="code\wardrobe\stock.hh" />
+    <ClInclude Include="code\wardrobe\wardrobe.hh" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
